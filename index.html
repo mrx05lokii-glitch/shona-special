@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yourr dear Lokesh 🤌🏻❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;text-align:center;color:#805363;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#fffaf3,#f8d6e1,#f1c2d0);
+ min-height:100vh;
+}
+main{max-width:850px;margin:auto;padding:35px 16px}
+h1{font-size:clamp(35px,8vw,58px);color:#b66d83;font-weight:normal}
+h1 span{font-style:italic}
+p{line-height:1.8}
+.subtitle{font-family:Arial;color:#986e7c}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;margin:30px auto;
+}
+.photo{
+ aspect-ratio:4/5;border:7px solid white;
+ border-bottom-width:22px;border-radius:5px;
+ box-shadow:0 7px 20px #87556830;
+ display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden;
+}
+.photo:before{
+ content:"";position:absolute;width:55%;aspect-ratio:1;
+ border-radius:50%;background:#fff0ca;
+ top:12%;right:10%;box-shadow:0 0 35px #fff;
+}
+.photo:after{
+ content:"";position:absolute;width:140%;height:55%;
+ border-radius:50% 50% 0 0;bottom:-20%;
+ background:#d99caf;
+}
+.photo b{z-index:2;color:white;font:12px Arial;letter-spacing:2px}
+.photo:nth-child(3n){background:linear-gradient(145deg,#fff0dc,#dba5b6)}
+.photo:nth-child(3n+1){background:linear-gradient(145deg,#f8d1df,#c78b9f)}
+.photo:nth-child(3n+2){background:linear-gradient(145deg,#f8e1ce,#e8b3c3)}
+@media(min-width:600px){
+ .gallery{grid-template-columns:repeat(5,1fr)}
+}
+.message{
+ background:#fffaf3c9;padding:25px;
+ border:1px solid #e9c6d0;border-radius:18px;
+ margin:30px auto;max-width:600px;
+}
+.signature{font-size:clamp(25px,6vw,38px);font-style:italic;color:#b66d83}
+button{
+ border:0;border-radius:30px;padding:14px 25px;
+ background:linear-gradient(90deg,#bd788e,#e5a9b9);
+ color:white;font-weight:bold;font-size:15px;
+}
+.heart{position:fixed;bottom:-30px;color:#d98ca5;
+ animation:float 8s linear infinite;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<div>♡ A LITTLE GIFT MADE WITH LOVE ♡</div>
+<h1>For Someone <span>Special</span></h1>
+<p class="subtitle">Ten little scenes, one special feeling.</p>
+
+<div class="gallery">
+<div class="photo"><b>GOLDEN HOUR</b></div>
+<div class="photo"><b>SOFT SUNSETS</b></div>
+<div class="photo"><b>LITTLE JOYS</b></div>
+<div class="photo"><b>DREAMY SKIES</b></div>
+<div class="photo"><b>WARM MEMORIES</b></div>
+<div class="photo"><b>PINK HORIZONS</b></div>
+<div class="photo"><b>QUIET MAGIC</b></div>
+<div class="photo"><b>SWEET MOMENTS</b></div>
+<div class="photo"><b>ENDLESS BLOOM</b></div>
+<div class="photo"><b>ALWAYS SPECIAL</b></div>
+</div>
+
+<div class="message">
+Some people make ordinary days feel beautiful.
+May your life always be filled with happiness,
+beautiful dreams and endless smiles. ♡
+</div>
+
+<div class="signature">Yourr dear Lokesh 🤌🏻❤️</div>
+
+<br><br>
+<button onclick="playMusic()">Play Music ♫</button>
+<p id="status">Add your legally obtained music file as love-me.mp3 to enable offline music.</p>
+<audio id="song" src="love-me.mp3" loop></audio>
+</main>
+
+<script>
+const song=document.getElementById("song");
+function playMusic(){
+ if(song.paused){
+  song.play().then(()=>{
+   document.querySelector("button").textContent="Pause Music ♫";
+  }).catch(()=>{
+   document.getElementById("status").textContent=
+   "Please add love-me.mp3 to the website files first.";
+  });
+ }else{
+  song.pause();
+  document.querySelector("button").textContent="Play Music ♫";
+ }
+}
+for(let i=0;i<8;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.textContent="♡";
+ h.style.left=(i*13)+"%";
+ h.style.animationDelay=(i%4*2)+"s";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
